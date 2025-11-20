@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>글 수정</title>
+</head>
+<body>
+
+<h1>글 수정</h1>
+
+<form th:action="@{'/posts/' + ${post.id} + '/edit'}" method="post">
+
+    <label>제목</label><br>
+    <input type="text" name="title" th:value="${post.title}"><br><br>
+
+    <label>내용</label><br>
+    <textarea name="content" rows="5" cols="50"
+              th:text="${post.content}"></textarea><br><br>
+
+    <label>작성자</label><br>
+    <input type="text" name="writer" th:value="${post.writer}"><br><br>
+
+    <button type="submit">수정 완료</button>
+</form>
+
+<a th:href="@{'/posts/' + ${post.id}}">돌아가기</a>
+
+</body>
+</html>

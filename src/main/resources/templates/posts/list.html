@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>게시글 목록</title>
+</head>
+<body>
+
+<h1>게시글 목록</h1>
+
+<a href="/posts/new">글 작성하기</a>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>제목</th>
+        <th>작성자</th>
+        <th>작성일</th>
+    </tr>
+
+    <tr th:each="post : ${posts}">
+        <td th:text="${post.id}"></td>
+        <td>
+            <a th:href="@{'/posts/' + ${post.id}}"
+               th:text="${post.title}"></a>
+        </td>
+        <td th:text="${post.writer}"></td>
+        <td th:text="${post.createdAt}"></td>
+    </tr>
+</table>
+
+</body>
+</html>
